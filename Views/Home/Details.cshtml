@@ -1,0 +1,34 @@
+﻿@model ClinicSystem.Models.Doctor
+
+@{
+    ViewData["Title"] = "تفاصيل الطبيب";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2 class="text-center text-primary mb-4">تفاصيل الطبيب</h2>
+
+        <p><strong>اسم الطبيب:</strong> @Model.Name</p>
+
+        <p><strong>التخصص:</strong> @Model.Specialty</p>
+
+        <p><strong>سنوات الخبرة:</strong> @Model.ExperienceYears سنوات</p>
+
+        <p><strong>رقم الهاتف:</strong> @Model.Phone</p>
+
+        <p><strong>سعر الكشفية:</strong> @Model.ClinicFee شيكل</p>
+
+        <p><strong>نبذة:</strong> @Model.Description</p>
+
+        <div class="mt-4">
+            <a href="/Appointment/Book?doctorName=@Model.Name&specialty=@Model.Specialty"
+               class="btn btn-success w-100 mb-2">
+                حجز موعد
+            </a>
+
+            <a href="/" class="btn btn-secondary w-100">
+                العودة للرئيسية
+            </a>
+        </div>
+    </div>
+</div>

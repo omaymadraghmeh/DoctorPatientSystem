@@ -1,0 +1,150 @@
+﻿@model IEnumerable<ClinicSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <h1 class="text-center text-primary mb-5">
+        لوحة تحكم الأدمن
+    </h1>
+
+    <h3>المواعيد</h3>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>المريض</th>
+                <th>الطبيب</th>
+                <th>التخصص</th>
+                <th>التاريخ</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.PatientName</td>
+                    <td>@item.DoctorName</td>
+                    <td>@item.Specialty</td>
+                    <td>@item.AppointmentDate</td>
+                    <td>@item.Status</td>
+
+                    <td>
+                        <a href="/Admin/Approve/@item.AppointmentID"
+                           class="btn btn-success btn-sm">
+                            قبول
+                        </a>
+
+                        <a href="/Admin/Reject/@item.AppointmentID"
+                           class="btn btn-danger btn-sm">
+                            رفض
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <hr />
+
+    <h3>المستخدمون</h3>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>الاسم</th>
+                <th>الإيميل</th>
+                <th>الدور</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var user in ViewBag.Users)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <hr />
+
+    <h3>إضافة دكتور</h3>
+
+    <form method="post" action="/Admin/AddDoctor">
+
+        <input class="form-control mb-2"
+               name="name"
+               placeholder="اسم الطبيب" required />
+
+        <input class="form-control mb-2"
+               name="specialty"
+               placeholder="التخصص" required />
+
+        <input class="form-control mb-2"
+               name="clinicFee"
+               placeholder="سعر الكشفية" required />
+
+        <input class="form-control mb-2"
+               name="experienceYears"
+               placeholder="سنوات الخبرة" required />
+
+        <input class="form-control mb-2"
+               name="phone"
+               placeholder="رقم الهاتف" required />
+
+        <input class="form-control mb-2"
+               name="description"
+               placeholder="الوصف" required />
+
+        <button class="btn btn-primary">
+            إضافة دكتور
+        </button>
+
+    </form>
+
+    <hr />
+
+    <h3>الدكاترة</h3>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>الاسم</th>
+                <th>التخصص</th>
+                <th>الإجراء</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var doctor in ViewBag.Doctors)
+            {
+                <tr>
+                    <td>@doctor.Name</td>
+                    <td>@doctor.Specialty</td>
+
+                    <td>
+                        <a href="/Admin/DeleteDoctor/@doctor.DoctorID"
+                           class="btn btn-danger">
+                            حذف
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+<div class="mb-3">
+    <a href="/Account/Logout" class="btn btn-danger">
+        تسجيل الخروج
+    </a>
+</div>

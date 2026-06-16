@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "حجز موعد";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="card shadow p-4">
+
+        <h2 class="text-success text-center">
+            حجز موعد
+        </h2>
+
+        <form method="post">
+
+            <input type="hidden" name="doctorName" value="@ViewBag.DoctorName" />
+            <input type="hidden" name="specialty" value="@ViewBag.Specialty" />
+
+            <div class="mb-3">
+                <label>اسم الطبيب</label>
+                <input class="form-control"
+                       value="@ViewBag.DoctorName"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label>التخصص</label>
+                <input class="form-control"
+                       value="@ViewBag.Specialty"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label>تاريخ الموعد</label>
+                <input type="datetime-local"
+                       name="appointmentDate"
+                       class="form-control"
+                       required />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                تأكيد الحجز
+            </button>
+
+        </form>
+
+    </div>
+</div>

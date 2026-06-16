@@ -1,0 +1,128 @@
+﻿@model IEnumerable<ClinicSystem.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="text-center mt-5" dir="rtl">
+    @if (Context.Session.GetString("UserName") != null)
+    {
+        <h1 class="display-4 text-success">
+            مرحباً @Context.Session.GetString("UserName")
+        </h1>
+
+        <p class="lead mt-3">تم تسجيل الدخول بنجاح</p>
+
+        <form method="get" asp-action="Index" class="mb-4">
+            <div class="input-group">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="ابحث عن طبيب أو تخصص..." />
+
+                <button type="submit" class="btn btn-primary">
+                    بحث
+                </button>
+            </div>
+        </form>
+
+        <div class="container mt-5">
+            <h3 class="mb-4 text-secondary">
+                قائمة الأطباء المتاحين
+            </h3>
+
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>اسم الطبيب</th>
+                        <th>التخصص</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var doctor in Model)
+                        {
+                            <tr>
+                                <td>@doctor.Name</td>
+
+                                <td>@doctor.Specialty</td>
+
+                                <td>
+                                    <a href="/Home/Details?name=@doctor.Name"
+                                       class="btn btn-info me-2">
+                                        تفاصيل
+                                    </a>
+
+                                    <a href="/Appointment/Book?doctorName=@doctor.Name&specialty=@doctor.Specialty"
+                                       class="btn btn-success">
+                                        حجز موعد
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-muted">
+                                لا يوجد أطباء متاحين حالياً.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4">
+
+            <a href="/Account/Logout"
+               class="btn btn-danger px-4 me-2">
+                تسجيل الخروج
+            </a>
+
+            <a href="/Account/ChangePassword"
+               class="btn btn-warning px-4 me-2">
+                تغيير كلمة المرور
+            </a>
+
+            <a href="/Appointment/MyAppointments"
+               class="btn btn-info px-4 me-2">
+                مواعيدي
+            </a>
+
+            @if (Context.Session.GetString("Role") == "Admin")
+            {
+                <a href="/Admin/Dashboard"
+                   class="btn btn-dark px-4 me-2">
+                    لوحة تحكم الأدمن
+                </a>
+            }
+
+        </div>
+    }
+    else
+    {
+        <h1 class="display-4 text-primary">
+            نظام العيادة
+        </h1>
+
+        <p class="lead mt-3">
+            يرجى تسجيل الدخول أولاً للوصول إلى قائمة الأطباء.
+        </p>
+
+        <div class="mt-4">
+            <a href="/Account/Login"
+               class="btn btn-primary px-4 me-2">
+                تسجيل الدخول
+            </a>
+
+            <a href="/Account/Register"
+               class="btn btn-success px-4">
+                إنشاء حساب
+            </a>
+        </div>
+    }
+</div>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<ClinicSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "مواعيدي";
+}
+
+<div class="container mt-5" dir="rtl">
+    <h2 class="text-center text-primary mb-4">مواعيدي</h2>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>الطبيب</th>
+                <th>التخصص</th>
+                <th>تاريخ الموعد</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.DoctorName</td>
+                    <td>@item.Specialty</td>
+                    <td>@item.AppointmentDate</td>
+                    <td>@item.Status</td>
+                    <td>
+                        <td>
+                            @if (item.Status == "Pending")
+                            {
+                                <a href="/Appointment/Cancel/@item.AppointmentID"
+                                   class="btn btn-danger btn-sm">
+                                    إلغاء الموعد
+                                </a>
+                            }
+                            else if (item.Status == "Cancelled")
+                            {
+                                <span class="text-muted">تم الإلغاء</span>
+                            }
+                            else if (item.Status == "Approved")
+                            {
+                                <span class="text-success">تم القبول</span>
+                            }
+                            else if (item.Status == "Rejected")
+                            {
+                                <span class="text-danger">تم الرفض</span>
+                            }
+                        </td>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-primary">
+        العودة للرئيسية
+    </a>
+</div>
