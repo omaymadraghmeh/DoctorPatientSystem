@@ -1,0 +1,52 @@
+﻿@model ClinicSystem.Models.Appointment
+
+@{
+    ViewData["Title"] = "تعديل الموعد";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <h2 class="text-center text-primary mb-4">تعديل الموعد</h2>
+
+        <form method="post">
+            <input type="hidden" name="appointmentID" value="@Model.AppointmentID" />
+
+            <div class="mb-3">
+                <label>اسم المريض</label>
+                <input class="form-control" value="@Model.PatientName" readonly />
+            </div>
+
+            <div class="mb-3">
+                <label>اسم الطبيب</label>
+                <input class="form-control" value="@Model.DoctorName" readonly />
+            </div>
+
+            <div class="mb-3">
+                <label>تاريخ الموعد</label>
+                <input type="datetime-local"
+                       name="appointmentDate"
+                       class="form-control"
+                       value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label>الحالة</label>
+                <select name="status" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                حفظ التعديل
+            </button>
+        </form>
+
+        <a href="/Admin/Dashboard" class="btn btn-secondary w-100 mt-3">
+            رجوع
+        </a>
+    </div>
+</div>

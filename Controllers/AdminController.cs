@@ -30,6 +30,10 @@ namespace ClinicSystem.Controllers
             ViewBag.Users = _context.Users.ToList();
             ViewBag.Doctors = _context.Doctors.ToList();
 
+            ViewBag.UserCount = _context.Users.Count();
+            ViewBag.DoctorCount = _context.Doctors.Count();
+            ViewBag.AppointmentCount = _context.Appointments.Count();
+
             var appointments = _context.Appointments.ToList();
 
             return View(appointments);
@@ -61,8 +65,53 @@ namespace ClinicSystem.Controllers
             return RedirectToAction("Dashboard");
         }
 
+        public IActionResult EditAppointment(int id)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var appointment = _context.Appointments.Find(id);
+
+            if (appointment == null)
+            {
+                return RedirectToAction("Dashboard");
+            }
+
+            return View(appointment);
+        }
+
         [HttpPost]
-        public IActionResult AddDoctor(string name, string specialty, double clinicFee, int experienceYears, string phone, string description)
+        public IActionResult EditAppointment(int appointmentID,
+                                             DateTime appointmentDate,
+                                             string status)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var appointment = _context.Appointments.Find(appointmentID);
+
+            if (appointment != null)
+            {
+                appointment.AppointmentDate = appointmentDate;
+                appointment.Status = status;
+
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Dashboard");
+        }
+
+        [HttpPost]
+        public IActionResult AddDoctor(string name,
+                                       string specialty,
+                                       double clinicFee,
+                                       int experienceYears,
+                                       string phone,
+                                       string description)
         {
             if (!IsAdmin())
             {
@@ -80,6 +129,37 @@ namespace ClinicSystem.Controllers
             };
 
             _context.Doctors.Add(doctor);
+            _context.SaveChanges();
+
+            return RedirectToAction("Dashboard");
+        }
+
+        public IActionResult EditDoctor(int id)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var doctor = _context.Doctors.Find(id);
+
+            if (doctor == null)
+            {
+                return RedirectToAction("Dashboard");
+            }
+
+            return View(doctor);
+        }
+
+        [HttpPost]
+        public IActionResult EditDoctor(Doctor doctor)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            _context.Doctors.Update(doctor);
             _context.SaveChanges();
 
             return RedirectToAction("Dashboard");

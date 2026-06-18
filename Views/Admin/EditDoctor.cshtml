@@ -1,0 +1,53 @@
+﻿@model ClinicSystem.Models.Doctor
+
+@{
+    ViewData["Title"] = "تعديل بيانات الطبيب";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2 class="text-center text-primary mb-4">تعديل بيانات الطبيب</h2>
+
+        <form method="post">
+            <input type="hidden" name="DoctorID" value="@Model.DoctorID" />
+
+            <div class="mb-3">
+                <label>اسم الطبيب</label>
+                <input type="text" name="Name" class="form-control" value="@Model.Name" required />
+            </div>
+
+            <div class="mb-3">
+                <label>التخصص</label>
+                <input type="text" name="Specialty" class="form-control" value="@Model.Specialty" required />
+            </div>
+
+            <div class="mb-3">
+                <label>سعر الكشفية</label>
+                <input type="number" name="ClinicFee" class="form-control" value="@Model.ClinicFee" required />
+            </div>
+
+            <div class="mb-3">
+                <label>سنوات الخبرة</label>
+                <input type="number" name="ExperienceYears" class="form-control" value="@Model.ExperienceYears" required />
+            </div>
+
+            <div class="mb-3">
+                <label>رقم الهاتف</label>
+                <input type="text" name="Phone" class="form-control" value="@Model.Phone" required />
+            </div>
+
+            <div class="mb-3">
+                <label>الوصف</label>
+                <textarea name="Description" class="form-control" rows="3" required>@Model.Description</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                حفظ التعديل
+            </button>
+        </form>
+
+        <a href="/Admin/Dashboard" class="btn btn-secondary w-100 mt-3">
+            رجوع للوحة التحكم
+        </a>
+    </div>
+</div>

@@ -1,4 +1,5 @@
-﻿@model IEnumerable<ClinicSystem.Models.Doctor>
+﻿```cshtml
+@model IEnumerable<ClinicSystem.Models.Doctor>
 
 @{
     ViewData["Title"] = "Index";
@@ -106,12 +107,18 @@
     }
     else
     {
+        <div class="text-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
+                 width="180"
+                 class="img-fluid rounded-circle shadow" />
+        </div>
+
         <h1 class="display-4 text-primary">
             نظام العيادة
         </h1>
 
         <p class="lead mt-3">
-            يرجى تسجيل الدخول أولاً للوصول إلى قائمة الأطباء .
+            يرجى تسجيل الدخول أولاً للوصول إلى قائمة الأطباء.
         </p>
 
         <div class="mt-4">
@@ -122,8 +129,9 @@
 
             <a href="/Account/Register"
                class="btn btn-success px-4">
-                إنشاء حساب حديد
+                إنشاء حساب
             </a>
         </div>
     }
 </div>
+```

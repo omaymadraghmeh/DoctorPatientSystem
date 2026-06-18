@@ -9,6 +9,36 @@
     <h1 class="text-center text-primary mb-5">
         لوحة تحكم الأدمن
     </h1>
+    <div class="row text-center mb-4">
+
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <h3>@ViewBag.UserCount</h3>
+                    <p>عدد المستخدمين</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h3>@ViewBag.DoctorCount</h3>
+                    <p>عدد الأطباء</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-warning text-dark shadow">
+                <div class="card-body">
+                    <h3>@ViewBag.AppointmentCount</h3>
+                    <p>عدد المواعيد</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
     <h3>المواعيد</h3>
 
@@ -44,6 +74,11 @@
                            class="btn btn-danger btn-sm">
                             رفض
                         </a>
+                        <a href="/Admin/EditAppointment/@item.AppointmentID"
+                           class="btn btn-warning btn-sm">
+                            تعديل
+                        </a>
+
                     </td>
                 </tr>
             }
@@ -136,6 +171,11 @@
                            class="btn btn-danger">
                             حذف
                         </a>
+                        <a href="/Admin/EditDoctor/@doctor.DoctorID"
+                           class="btn btn-warning btn-sm">
+                            تعديل
+                        </a>
+
                     </td>
                 </tr>
             }
